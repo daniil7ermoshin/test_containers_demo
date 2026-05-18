@@ -8,7 +8,6 @@ import java.time.Instant
 data class CreateOrderRequest(
     @field:NotBlank
     val productId: String,
-    @field:Min(1)
     val quantity: Int,
 )
 

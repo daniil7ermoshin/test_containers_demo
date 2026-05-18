@@ -10,6 +10,7 @@ import com.db.testcontainersdemo.persistence.OrderEntity
 import com.db.testcontainersdemo.persistence.OrderRepository
 import org.springframework.kafka.core.KafkaTemplate
 import org.springframework.stereotype.Service
+import java.time.Clock
 import java.time.Instant
 
 @Service
@@ -18,6 +19,7 @@ class OrderService(
     private val orderRepository: OrderRepository,
     private val kafkaTemplate: KafkaTemplate<String, OrderCreatedEvent>,
     private val topics: KafkaTopicsProperties,
+    private val clock: Clock,
 ) {
     fun createOrder(request: CreateOrderRequest): OrderResponse {
         val product = productClient.getProduct(request.productId)
@@ -41,7 +43,7 @@ class OrderService(
                 orderId = order.id!!,
                 productId = order.productId,
                 quantity = order.quantity,
-                createdAt = Instant.now(),
+                createdAt = Instant.now(clock),
             ),
         )
 

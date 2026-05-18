@@ -21,6 +21,7 @@ import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
 import org.mockito.junit.jupiter.MockitoExtension
 import org.springframework.kafka.core.KafkaTemplate
+import java.time.Clock
 
 @ExtendWith(MockitoExtension::class)
 class OrderServiceUnitTest {
@@ -42,6 +43,7 @@ class OrderServiceUnitTest {
             orderRepository = orderRepository,
             kafkaTemplate = kafkaTemplate,
             topics = KafkaTopicsProperties(orderCreated = "orders.created"),
+            clock = Clock.systemUTC(),
         )
     }
 
